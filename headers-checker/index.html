@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاحص الترويسات الأمنية | أسامة عبد السلام</title>
+<meta name="description" content="أداة عربية تفحص ترويسات HTTP لأي موقع وتقول لك إيه الناقص من إعدادات الأمان ولماذا يهم.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0c1a14;--s1:#0f2019;--s2:#12271e;--s3:#183427;--ln:#27493a;--tx:#f1faf4;--mu:#c0d8c9;--ac:#85dda0;--warn:#f2c66d;--bad:#ff8f80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 20px 80px}
+a{color:var(--ac)}
+.eyebrow{display:inline-block;border:1px solid var(--ln);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--ac)}
+h1{font-size:clamp(30px,5vw,44px);margin:14px 0 8px;line-height:1.25}
+.lead{color:var(--mu);font-size:17px;margin:0;max-width:720px}
+.box{margin-top:28px;background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:20px}
+label{font-weight:600;display:block;margin-bottom:6px}
+.hint{font-size:13px;color:var(--mu);margin:0 0 10px}
+.hint code{font-family:'IBM Plex Mono',monospace;background:var(--s3);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+textarea{width:100%;min-height:180px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font:13px/1.7 'IBM Plex Mono',monospace;direction:ltr;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;padding:0 18px;border:1px solid var(--ln);background:var(--s2);color:var(--tx)}
+button.primary{background:var(--ac);color:#05100a;border:0;font-weight:700}
+.score{display:flex;align-items:center;gap:18px;margin-top:26px;background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:20px}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700;flex:none}
+.list{display:grid;gap:10px;margin-top:16px}
+.item{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.item h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item h3 span.n{font-family:'IBM Plex Mono',monospace;direction:ltr;font-size:14px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.ok{background:#183427;color:var(--ac)}.mid{background:#2b2410;color:var(--warn)}.no{background:#2a1513;color:var(--bad)}
+.item p{margin:6px 0 0;color:var(--mu);font-size:14px}
+.item code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:var(--bg);padding:2px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed;word-break:break-all}
+footer{margin-top:48px;color:var(--mu);font-size:14px;border-top:1px solid var(--ln);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">أمن الويب · أداة</span>
+  <h1>فاحص الترويسات الأمنية</h1>
+  <p class="lead">الصق ترويسات الاستجابة لأي موقع، والأداة تقول لك إيه الموجود وإيه الناقص من إعدادات الأمان، وكل واحدة بتحمي من إيه. الفحص كله بيحصل في متصفحك، ومفيش حاجة بتتبعت لأي سيرفر.</p>
+
+  <section class="box">
+    <label for="h">ترويسات الاستجابة (Response Headers)</label>
+    <p class="hint">من المتصفح: أدوات المطور ← Network ← اختار الطلب الأول ← Response Headers. أو من الطرفية: <code>curl -sI https://example.com</code></p>
+    <textarea id="h" spellcheck="false" placeholder="content-type: text/html; charset=UTF-8&#10;strict-transport-security: max-age=31536000"></textarea>
+    <div class="row">
+      <button type="button" class="primary" id="go">افحص</button>
+      <button type="button" id="ex1">مثال: موقع إعداداته ضعيفة</button>
+      <button type="button" id="ex2">مثال: موقع إعداداته قوية</button>
+    </div>
+  </section>
+
+  <div id="out" aria-live="polite"></div>
+
+  <footer>أداة من <a href="https://www.osamaabdelsalam.com/">أسامة عبد السلام</a> · ديسمبر ٢٠٢٦ · <a href="https://github.com/iosamadev/projects/tree/main/headers-checker">الكود على GitHub</a></footer>
+</div>
+<script>
+(function(){
+var CHECKS=[
+ {k:'content-security-policy',n:'Content-Security-Policy',w:25,why:'بتحدد المصادر المسموح منها تحميل الأكواد، فتمنع تشغيل كود محقون (XSS).',
+  grade:function(v){if(!v)return['no','غير موجودة','أضف سياسة تبدأ بـ default-src \'self\' وحدد مصادر السكريبت بدقة.'];
+   if(/unsafe-inline/.test(v)&&/script-src/.test(v))return['mid','موجودة بثغرة','السياسة فيها unsafe-inline للسكريبت، فالحقن ممكن يشتغل. استخدم nonce أو hash.'];
+   if(!/script-src|default-src/.test(v))return['mid','ناقصة','السياسة ما بتحددش script-src ولا default-src، فما بتحميش من تشغيل السكريبت.'];
+   return['ok','جيدة','السياسة بتحدد مصادر السكريبت.'];}},
+ {k:'strict-transport-security',n:'Strict-Transport-Security',w:20,why:'بتجبر المتصفح يستخدم HTTPS دايمًا، فتمنع اعتراض الاتصال على شبكة عامة.',
+  grade:function(v){if(!v)return['no','غير موجودة','أضف max-age=31536000; includeSubDomains'];var m=v.match(/max-age=(\d+)/);var a=m?+m[1]:0;
+   if(a<15552000)return['mid','مدة قصيرة','max-age أقل من ٦ شهور. خليها سنة على الأقل (31536000).'];return['ok','جيدة','HTTPS إجباري لمدة كافية.'];}},
+ {k:'x-content-type-options',n:'X-Content-Type-Options',w:10,why:'بتمنع المتصفح من تخمين نوع الملف، فملف نصي ما يتنفّذش كسكريبت.',
+  grade:function(v){if(!v)return['no','غير موجودة','أضف القيمة nosniff.'];return /nosniff/i.test(v)?['ok','جيدة','القيمة nosniff.']:['mid','قيمة غلط','القيمة الوحيدة الصحيحة هي nosniff.'];}},
+ {k:'x-frame-options',n:'X-Frame-Options / frame-ancestors',w:15,why:'بتمنع مواقع تانية تعرض موقعك جوه إطار مخفي وتخدع الزائر يضغط على حاجة (Clickjacking).',
+  grade:function(v,all){var csp=all['content-security-policy']||'';if(/frame-ancestors/.test(csp))return['ok','جيدة','محمية عن طريق frame-ancestors في CSP.'];if(!v)return['no','غير موجودة','أضف X-Frame-Options: DENY أو frame-ancestors \'none\' في CSP.'];return /deny|sameorigin/i.test(v)?['ok','جيدة','القيمة '+v.trim()+'.']:['mid','قيمة ضعيفة','استخدم DENY أو SAMEORIGIN.'];}},
+ {k:'referrer-policy',n:'Referrer-Policy',w:10,why:'بتتحكم في الرابط اللي بيتبعت للمواقع التانية لما الزائر يضغط لينك، فما تسرّبش مسارات أو بيانات في الرابط.',
+  grade:function(v){if(!v)return['no','غير موجودة','أضف strict-origin-when-cross-origin.'];return /unsafe-url/i.test(v)?['mid','ضعيفة','unsafe-url بتبعت الرابط كامل. استخدم strict-origin-when-cross-origin.']:['ok','جيدة','القيمة '+v.trim()+'.'];}},
+ {k:'permissions-policy',n:'Permissions-Policy',w:10,why:'بتقفل صلاحيات المتصفح اللي موقعك مش محتاجها، زي الكاميرا والميكروفون والموقع.',
+  grade:function(v){return v?['ok','موجودة','الصلاحيات محددة.']:['no','غير موجودة','أضف مثلًا: camera=(), microphone=(), geolocation=()'];}},
+ {k:'server',n:'Server / X-Powered-By',w:10,why:'كشف اسم السيرفر ورقم إصداره بيسهّل على المهاجم يدوّر على ثغرات معروفة للإصدار ده.',
+  grade:function(v,all){var p=all['x-powered-by'];if(p)return['no','بتكشف التقنية','X-Powered-By: '+p+' — شيلها.'];if(v&&/\d/.test(v))return['mid','بتكشف الإصدار','Server: '+v+' — اخفي رقم الإصدار.'];return['ok','جيدة','مفيش إصدارات مكشوفة.'];}}
+];
+function parse(t){var o={};t.split(/\r?\n/).forEach(function(l){var i=l.indexOf(':');if(i>0&&!/^https?\//i.test(l)){var k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();o[k]=o[k]?o[k]+', '+v:v;}});return o;}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function run(){
+ var all=parse(document.getElementById('h').value),out=document.getElementById('out');out.textContent='';
+ if(!Object.keys(all).length){var p=el('p','hint','الصق الترويسات الأول.');p.style.marginTop='20px';out.appendChild(p);return;}
+ var score=0,max=0,items=[];
+ CHECKS.forEach(function(c){max+=c.w;var g=c.grade(all[c.k],all);score+=g[0]==='ok'?c.w:g[0]==='mid'?c.w/2:0;items.push([c,g]);});
+ var pct=Math.round(score/max*100),col=pct>=80?'#85dda0':pct>=50?'#f2c66d':'#ff8f80';
+ var s=el('div','score');var r=el('div','ring',String(pct));r.style.border='6px solid '+col;r.style.color=col;
+ var t=el('div');t.appendChild(el('div',null,pct>=80?'إعدادات قوية':pct>=50?'إعدادات متوسطة':'إعدادات ضعيفة')).style.cssText='font-size:20px;font-weight:700';
+ t.appendChild(el('div',null,'من ١٠٠، بناءً على ٧ ترويسات أساسية. الدرجة دليل سريع، مش اختبار اختراق.')).style.cssText='color:#c0d8c9;font-size:14px';
+ s.appendChild(r);s.appendChild(t);out.appendChild(s);
+ var list=el('div','list');
+ items.forEach(function(x){var c=x[0],g=x[1],it=el('div','item'),h=el('h3');h.appendChild(el('span','n',c.n));h.appendChild(el('span','tag '+g[0],g[1]));it.appendChild(h);
+  it.appendChild(el('p',null,c.why));var f=el('p',null,'');f.appendChild(el('code',null,g[2]));it.appendChild(f);list.appendChild(it);});
+ out.appendChild(list);
+}
+var EX1='HTTP/2 200\ncontent-type: text/html; charset=UTF-8\nserver: Apache/2.4.41 (Ubuntu)\nx-powered-by: PHP/7.4.3\ncache-control: no-cache';
+var EX2='HTTP/2 200\ncontent-type: text/html; charset=utf-8\ncontent-security-policy: default-src \'self\'; script-src \'self\'; frame-ancestors \'none\'\nstrict-transport-security: max-age=63072000; includeSubDomains; preload\nx-content-type-options: nosniff\nreferrer-policy: strict-origin-when-cross-origin\npermissions-policy: camera=(), microphone=(), geolocation=()\nserver: cloudflare';
+document.getElementById('go').addEventListener('click',run);
+document.getElementById('ex1').addEventListener('click',function(){document.getElementById('h').value=EX1;run();});
+document.getElementById('ex2').addEventListener('click',function(){document.getElementById('h').value=EX2;run();});
+})();
+</script>
+</body>
+</html>
