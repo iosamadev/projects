@@ -3,15 +3,18 @@
 .opg-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
 .opg-tab{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--ln,#27493a);background:transparent;color:var(--tx,#f1faf4);border-radius:999px;padding:8px 20px;min-height:40px}
 .opg-tab[aria-pressed=true]{background:var(--ac,#85dda0);border-color:var(--ac,#85dda0);color:#05100a;font-weight:700}
-.opg-grid{columns:3;column-gap:16px}
-@media(max-width:900px){.opg-grid{columns:2}}
-@media(max-width:520px){.opg-grid{columns:2;column-gap:10px}}
-.opg-it{break-inside:avoid;margin:0 0 16px;display:block;width:100%;position:relative;border:1px solid var(--ln,#27493a);background:var(--s1,#0f2019);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;font:inherit;color:inherit;text-align:right;transition:transform .2s,border-color .2s}
+.opg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.opg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.opg-fr{display:block;aspect-ratio:16/10;background:var(--s2,#12271e);overflow:hidden}
+.opg-fr img{width:100%;height:100%;object-fit:contain}
+.opg-it[data-k=t] .opg-fr img{object-fit:cover}
+.opg-it[data-k=s] .opg-fr{background:#efe4d3}
+.opg-it{display:block;width:100%;position:relative;border:1px solid var(--ln,#27493a);background:var(--s1,#0f2019);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;font:inherit;color:inherit;text-align:right;transition:transform .2s,border-color .2s}
 .opg-it:hover,.opg-it:focus-visible{transform:translateY(-3px);border-color:var(--ac,#85dda0)}
-.opg-it img{display:block;width:100%;height:auto}
-.opg-cap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-size:14px}
+.opg-it img{display:block}
+.opg-cap{display:flex;min-height:44px;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-size:14px}
 .opg-cap b{font-weight:600}.opg-cap span{color:var(--mu,#c0d8c9);font-size:12px;white-space:nowrap}
-.opg-play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-52px 0 0 -32px;border-radius:50%;background:rgba(5,16,10,.7);border:2px solid var(--ac,#85dda0);display:grid;place-items:center}
+.opg-play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-50px 0 0 -32px;border-radius:50%;background:rgba(5,16,10,.7);border:2px solid var(--ac,#85dda0);display:grid;place-items:center}
 .opg-play:after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--ac,#85dda0);margin-left:5px}
 .opg-it[hidden]{display:none}
 .opg-lb{position:fixed;inset:0;z-index:9999;background:rgba(4,10,7,.92);display:none;align-items:center;justify-content:center;padding:20px}
@@ -39,7 +42,7 @@ var I=[
 ['v','Wfbd_MrSZVM','short-check.jpg','٤ حاجات تراجعها قبل ما تنشر موقعك','فيديو قصير',P.rep],
 ['t','','th2-os.jpg','ويندوز ولا ماك؟','قناة تِك بالبلدي',P.th],
 ['s','','so2-tip.jpg','نصيحة: العيش يفضل طري','مخبز سُنبلة',P.so],
-['t','','th2-pass.jpg','باسورد مستحيل يتسرق','قناة تِك بالبلدي',P.th]];
+];
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e;}
 function build(){
 var w=document.getElementById('op-work');if(!w||document.getElementById('op-gallery'))return;
@@ -56,7 +59,7 @@ s.appendChild(tabs);
 var g=el('div','opg-grid');
 I.forEach(function(x,i){var b=el('button','opg-it');b.type='button';b.dataset.k=x[0];b.dataset.i=i;b.setAttribute('aria-label',x[3]+' – '+x[4]);
 var im=document.createElement('img');im.src=M+x[2];im.alt=x[3];im.loading='lazy';im.decoding='async';
-im.width=x[0]=='v'?540:x[0]=='t'?1280:1080;im.height=x[0]=='v'?960:x[0]=='t'?720:1080;b.appendChild(im);
+im.width=x[0]=='v'?540:x[0]=='t'?1280:1080;im.height=x[0]=='v'?960:x[0]=='t'?720:1080;var fr=el('span','opg-fr');fr.appendChild(im);b.appendChild(fr);
 if(x[0]=='v')b.appendChild(el('span','opg-play'));
 var c=el('span','opg-cap');c.appendChild(el('b',null,x[3]));c.appendChild(el('span',null,x[4]));b.appendChild(c);g.appendChild(b);});
 s.appendChild(g);
