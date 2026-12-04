@@ -1,0 +1,132 @@
+{
+ "HTML_And_CSS_Template_One": {
+  "console": [],
+  "missing": [],
+  "lang": "en",
+  "title": "Leon Template One",
+  "desc": false,
+  "viewport": true,
+  "imgs": 6,
+  "noAlt": 6,
+  "deadLinks": 0,
+  "links": 5,
+  "h1": 1,
+  "lazy": 0,
+  "overflow390": 0,
+  "totalKB": 1604,
+  "bigFiles": []
+ },
+ "Ibrahim-Omar-portfolio": {
+  "console": [
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+  ],
+  "missing": [
+   "file:///assets/logo.png"
+  ],
+  "lang": "en",
+  "title": "My Portfolio",
+  "desc": false,
+  "viewport": true,
+  "imgs": 22,
+  "noAlt": 2,
+  "deadLinks": 0,
+  "links": 14,
+  "h1": 5,
+  "lazy": 0,
+  "overflow390": 0,
+  "totalKB": 3420,
+  "bigFiles": [
+   "profile-pic-2.png 1258KB",
+   "logo.png 327KB"
+  ]
+ },
+ "Kasper-Template-Two": {
+  "console": [],
+  "missing": [
+   "images/awesome-video.mp4"
+  ],
+  "lang": "en",
+  "title": "Kasper - Template Two",
+  "desc": false,
+  "viewport": true,
+  "imgs": 14,
+  "noAlt": 14,
+  "deadLinks": 15,
+  "links": 15,
+  "h1": 0,
+  "lazy": 0,
+  "overflow390": 0,
+  "totalKB": 9494,
+  "bigFiles": [
+   "stats.png 1344KB",
+   "awesome-video.mp4 4721KB",
+   "landing.jpg 374KB",
+   "subscribe.jpg 710KB",
+   "shuffle-04.jpg 298KB"
+  ]
+ },
+ "fekra-website": {
+  "console": [
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+  ],
+  "missing": [
+   "file:///imgs/discount-background1.jpg",
+   "webfonts/fa-brands-400.ttf",
+   "webfonts/fa-brands-400.woff",
+   "webfonts/fa-brands-400.woff2",
+   "webfonts/fa-regular-400.ttf",
+   "webfonts/fa-regular-400.woff",
+   "webfonts/fa-regular-400.woff2",
+   "webfonts/fa-solid-900.ttf",
+   "webfonts/fa-solid-900.woff",
+   "webfonts/fa-solid-900.woff2"
+  ],
+  "lang": "ar",
+  "title": "فكرة - موقع إبداعي احترافي",
+  "desc": false,
+  "viewport": true,
+  "imgs": 51,
+  "noAlt": 50,
+  "deadLinks": 67,
+  "links": 81,
+  "h1": 1,
+  "lazy": 0,
+  "overflow390": 0,
+  "totalKB": 5063,
+  "bigFiles": [
+   "team-06.png 490KB",
+   "stats.jpg 592KB",
+   "team-05.png 307KB",
+   "landing.jpg 380KB"
+  ]
+ },
+ "my-protfolio": {
+  "console": [
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "missing": [],
+  "lang": "en",
+  "title": "Osama Abdelsalam - Frontend Developer",
+  "desc": false,
+  "viewport": true,
+  "imgs": 32,
+  "noAlt": 0,
+  "deadLinks": 24,
+  "links": 26,
+  "h1": 1,
+  "lazy": 15,
+  "overflow390": 0,
+  "totalKB": 1069,
+  "bigFiles": []
+ }
+}
