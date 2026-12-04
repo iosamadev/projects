@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>استيراد من إكسل</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0"><div dir="rtl" style="background:#10212E;color:#C8D6E2;font:13px 'IBM Plex Sans Arabic',sans-serif;text-align:center;padding:8px">نموذج تفاعلي لمشروع مفهومي · كل البيانات تجريبية · <a href="https://www.osamaabdelsalam.com/" style="color:#7FD4C4">أسامة عبد السلام</a></div>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+body { margin: 0; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif; background: #F4F6F8; }
+a { color: #0E6E62; }
+a:hover { color: #0A5349; }
+</style>
+
+
+<div dir="rtl" style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 900px; background: #F4F6F8; color: #10212E">
+
+  <nav style="flex: 1 1 248px; max-width: 248px; background: #10212E; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <div style="width: 34px; height: 34px; border-radius: 9px; background: #0E6E62; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 15px">س</div>
+      <div>
+        <div style="font-size: 15px; font-weight: 600; color: #FFFFFF">سريان</div>
+        <div style="font-size: 11px; color: #9FB3C4">متابعة إقامات الموظفين</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; color: #C8D6E2; text-decoration: none; font-size: 14px; min-height: 44px; box-sizing: border-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+        لوحة المتابعة
+      </a>
+      <a href="employees.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; color: #C8D6E2; text-decoration: none; font-size: 14px; min-height: 44px; box-sizing: border-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+        الموظفون
+      </a>
+      <a href="alerts.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; color: #C8D6E2; text-decoration: none; font-size: 14px; min-height: 44px; box-sizing: border-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+        التنبيهات
+      </a>
+      <a href="guides.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; color: #C8D6E2; text-decoration: none; font-size: 14px; min-height: 44px; box-sizing: border-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        الشروحات
+      </a>
+      <a href="import.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; background: #0E6E62; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 44px; box-sizing: border-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+        استيراد
+      </a>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px">
+
+    <div>
+      <h1 style="margin: 0; font-size: 23px; font-weight: 700">استيراد من إكسل</h1>
+      <div style="font-size: 13px; color: #55697D; margin-top: 4px">معظم المنشآت عندها الملف جاهز. لا تُدخل ٤٠ موظفًا يدويًا.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E1E7ED; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <div style="display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: #0A5349">
+        <span style="width: 24px; height: 24px; border-radius: 50%; background: #0E6E62; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px">١</span>
+        اختيار الملف
+      </div>
+      <div style="flex: 0 0 28px; height: 1px; background: #D5DEE6"></div>
+      <div style="display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: #0A5349">
+        <span style="width: 24px; height: 24px; border-radius: 50%; background: #0E6E62; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px">٢</span>
+        مطابقة الأعمدة
+      </div>
+      <div style="flex: 0 0 28px; height: 1px; background: #D5DEE6"></div>
+      <div style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #55697D">
+        <span style="width: 24px; height: 24px; border-radius: 50%; background: #EEF2F6; color: #55697D; display: flex; align-items: center; justify-content: center; font-size: 12px">٣</span>
+        المراجعة والحفظ
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+
+      <section style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E7ED; border-radius: 12px; padding: 24px">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div style="width: 40px; height: 40px; border-radius: 9px; background: #E8F3EE; display: flex; align-items: center; justify-content: center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6E62" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+            </div>
+            <div>
+              <div style="font-size: 14px; font-weight: 600">موظفو الواحة ٢٠٢٦.xlsx</div>
+              <div style="font-size: 12px; color: #55697D">٤٧ صفًا · ١٢ عمودًا</div>
+            </div>
+          </div>
+          <button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #D5DEE6; border-radius: 9px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #10212E; cursor: pointer">تغيير الملف</button>
+        </div>
+
+        <h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 600">مطابقة الأعمدة</h2>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #55697D">البرنامج خمّن المطابقة. راجعها وعدّل ما يلزم.</p>
+
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px">
+            <thead>
+              <tr style="background: #F7F9FB">
+                <th style="text-align: right; padding: 11px 14px; font-weight: 600; color: #44586B; font-size: 12px">العمود في ملفك</th>
+                <th style="text-align: right; padding: 11px 14px; font-weight: 600; color: #44586B; font-size: 12px">الحقل في البرنامج</th>
+                <th style="text-align: right; padding: 11px 14px; font-weight: 600; color: #44586B; font-size: 12px">مثال من الصف الأول</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-top: 1px solid #EDF1F4">
+                <td style="padding: 11px 14px; font-weight: 500">الاسم</td>
+                <td style="padding: 11px 14px">
+                  <label for="m1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">الحقل المقابل للاسم</label>
+                  <select id="m1" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5DEE6; border-radius: 8px; font-family: inherit; font-size: 13px; background: #FFFFFF; color: #10212E"><option>الاسم بالعربي</option><option>الاسم بالإنجليزي</option><option>تجاهل العمود</option></select>
+                </td>
+                <td style="padding: 11px 14px; color: #55697D">راجيش هاريدا</td>
+              </tr>
+              <tr style="border-top: 1px solid #EDF1F4">
+                <td style="padding: 11px 14px; font-weight: 500">رقم الاقامه</td>
+                <td style="padding: 11px 14px">
+                  <label for="m2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">الحقل المقابل لرقم الإقامة</label>
+                  <select id="m2" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5DEE6; border-radius: 8px; font-family: inherit; font-size: 13px; background: #FFFFFF; color: #10212E"><option>رقم الإقامة</option><option>رقم الجواز</option><option>تجاهل العمود</option></select>
+                </td>
+                <td style="padding: 11px 14px; color: #55697D">٢٤٣١٠٠٨٨٩١</td>
+              </tr>
+              <tr style="border-top: 1px solid #EDF1F4">
+                <td style="padding: 11px 14px; font-weight: 500">تاريخ الانتهاء</td>
+                <td style="padding: 11px 14px">
+                  <label for="m3" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">الحقل المقابل لتاريخ الانتهاء</label>
+                  <select id="m3" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5DEE6; border-radius: 8px; font-family: inherit; font-size: 13px; background: #FFFFFF; color: #10212E"><option>انتهاء الإقامة</option><option>انتهاء رخصة العمل</option><option>تجاهل العمود</option></select>
+                </td>
+                <td style="padding: 11px 14px; color: #55697D">٠٦/٠٤/٢٠٢٧</td>
+              </tr>
+              <tr style="border-top: 1px solid #EDF1F4; background: #FFFBF5">
+                <td style="padding: 11px 14px; font-weight: 500">التاريخ هجري</td>
+                <td style="padding: 11px 14px">
+                  <label for="m4" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">الحقل المقابل للتاريخ الهجري</label>
+                  <select id="m4" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D9943A; border-radius: 8px; font-family: inherit; font-size: 13px; background: #FFFFFF; color: #10212E"><option>لم يُحدَّد — اختر</option><option>انتهاء الإقامة (هجري)</option><option>تجاهل العمود</option></select>
+                </td>
+                <td style="padding: 11px 14px; color: #55697D">٢٩/١٠/١٤٤٨</td>
+              </tr>
+              <tr style="border-top: 1px solid #EDF1F4">
+                <td style="padding: 11px 14px; font-weight: 500">القسم</td>
+                <td style="padding: 11px 14px">
+                  <label for="m5" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">الحقل المقابل للقسم</label>
+                  <select id="m5" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5DEE6; border-radius: 8px; font-family: inherit; font-size: 13px; background: #FFFFFF; color: #10212E"><option>القسم</option><option>المسمى الوظيفي</option><option>تجاهل العمود</option></select>
+                </td>
+                <td style="padding: 11px 14px; color: #55697D">العمال</td>
+              </tr>
+              <tr style="border-top: 1px solid #EDF1F4">
+                <td style="padding: 11px 14px; font-weight: 500">الجنسيه</td>
+                <td style="padding: 11px 14px">
+                  <label for="m6" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">الحقل المقابل للجنسية</label>
+                  <select id="m6" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5DEE6; border-radius: 8px; font-family: inherit; font-size: 13px; background: #FFFFFF; color: #10212E"><option>الجنسية</option><option>تجاهل العمود</option></select>
+                </td>
+                <td style="padding: 11px 14px; color: #55697D">هندي</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 22px">
+          <button type="button" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #0E6E62; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">متابعة إلى المراجعة</button>
+          <button type="button" style="min-height: 48px; padding: 0 18px; border: 1px solid #D5DEE6; border-radius: 9px; background: #FFFFFF; font-family: inherit; font-size: 14px; color: #10212E; cursor: pointer">إلغاء</button>
+        </div>
+      </section>
+
+      <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+        <section style="background: #FDF9F0; border: 1px solid #EBDCC2; border-radius: 12px; padding: 20px">
+          <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600; color: #8A5A12">٣ تنبيهات قبل الحفظ</h2>
+          <ul style="margin: 0; padding-right: 18px; font-size: 13px; color: #44586B; line-height: 2">
+            <li>عمود «التاريخ هجري» بلا مطابقة</li>
+            <li>صفان بلا رقم إقامة (٣١ و٤٤)</li>
+            <li>٥ صفوف تاريخها بصيغة نصية</li>
+          </ul>
+        </section>
+
+        <section style="background: #FFFFFF; border: 1px solid #E1E7ED; border-radius: 12px; padding: 20px">
+          <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600">صيغة التواريخ في ملفك</h2>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+            <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #0E6E62; border-radius: 9px; background: #E8F3EE; cursor: pointer"><input type="radio" name="fmt" checked style="accent-color: #0E6E62"> يوم/شهر/سنة</label>
+            <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #E1E7ED; border-radius: 9px; cursor: pointer"><input type="radio" name="fmt" style="accent-color: #0E6E62"> شهر/يوم/سنة</label>
+            <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #E1E7ED; border-radius: 9px; cursor: pointer"><input type="radio" name="fmt" style="accent-color: #0E6E62"> سنة-شهر-يوم</label>
+          </div>
+        </section>
+
+        <section style="background: #FFFFFF; border: 1px solid #E1E7ED; border-radius: 12px; padding: 20px">
+          <h2 style="margin: 0 0 10px; font-size: 15px; font-weight: 600">ما عندكش ملف؟</h2>
+          <p style="margin: 0 0 12px; font-size: 13px; color: #55697D; line-height: 1.7">نزّل القالب الجاهز، املأه، وارجع هنا.</p>
+          <button type="button" style="width: 100%; min-height: 44px; border: 1px solid #D5DEE6; border-radius: 9px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #10212E; cursor: pointer">تنزيل قالب إكسل</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+</body>
+</html>
