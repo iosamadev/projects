@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر XSS — الثغرة وعلاجها | أسامة عبد السلام</title>
+<meta name="description" content="مختبر تفاعلي يعرض ثغرة XSS في صفحة مصابة وأخرى محمية جنبًا إلى جنب، مع شرح كل سطر تغيّر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0c1a14;--s1:#0f2019;--s2:#12271e;--s3:#183427;--ln:#27493a;--tx:#f1faf4;--mu:#c0d8c9;--ac:#85dda0;--bad:#ff8f80;--badbg:#1a0f0f;--badln:#5a2a26}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 20px 80px}
+a{color:var(--ac)}
+.eyebrow{display:inline-block;border:1px solid var(--ln);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--ac)}
+h1{font-size:clamp(30px,5vw,46px);margin:14px 0 8px;line-height:1.25}
+.lead{color:var(--mu);font-size:17px;max-width:760px;margin:0}
+.warn{margin-top:18px;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mu)}
+.input{margin-top:32px;background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:20px}
+label{font-weight:600;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:84px;resize:vertical;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font:14px/1.6 'IBM Plex Mono',monospace;direction:ltr;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;padding:0 18px;border:1px solid var(--ln);background:var(--s2);color:var(--tx)}
+button.primary{background:var(--ac);color:#05100a;border:0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.pane{border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:var(--s1);display:flex;flex-direction:column}
+.pane.bad{border-color:var(--badln)}
+.ph{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ln);font-weight:700}
+.bad .ph{background:var(--badbg);border-color:var(--badln);color:var(--bad)}
+.good .ph{background:var(--s2);color:var(--ac)}
+.code{direction:ltr;text-align:left;font:13px/1.7 'IBM Plex Mono',monospace;background:var(--bg);margin:0;padding:14px 18px;border-bottom:1px solid var(--ln);white-space:pre-wrap;color:var(--mu)}
+.code b{color:var(--tx)}
+iframe{width:100%;height:170px;border:0;background:#fff;display:block}
+.result{min-height:170px;background:#fff;color:#111;padding:16px;font:15px/1.6 system-ui,sans-serif;direction:ltr;text-align:left;overflow:auto;word-break:break-word}
+.note{padding:12px 18px;font-size:14px;color:var(--mu)}
+h2{font-size:26px;margin:56px 0 12px}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px 16px 18px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--s3);color:var(--ac);align-items:center;justify-content:center;font-weight:700;margin-left:10px}
+.steps code,.inline{font-family:'IBM Plex Mono',monospace;background:var(--s3);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+footer{margin-top:56px;color:var(--mu);font-size:14px;border-top:1px solid var(--ln);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">أمن الويب · مختبر تفاعلي</span>
+  <h1>مختبر XSS: الثغرة وعلاجها</h1>
+  <p class="lead">اكتب أي نص تحت، وشوف نفس المدخل في صفحتين: واحدة بتكتبه في الصفحة كـHTML فتشغّل أي كود جواه، والتانية بتعامله كنص عادي. الفرق كله سطر واحد.</p>
+  <div class="warn">الصفحة المصابة شغالة جوه إطار معزول (<span class="inline">sandbox</span>) من غير صلاحية الوصول للصفحة الأصلية، فالكود اللي يشتغل جواها ما يقدرش يلمس أي حاجة بره. ده نفسه درس: العزل طبقة حماية إضافية.</div>
+
+  <section class="input" aria-labelledby="inLbl">
+    <label id="inLbl" for="payload">المدخل (زي اللي ممكن يكتبه زائر في خانة بحث أو تعليق)</label>
+    <textarea id="payload" spellcheck="false">&lt;b&gt;مرحبًا&lt;/b&gt;</textarea>
+    <div class="row">
+      <button type="button" class="primary" id="run">جرّب</button>
+      <button type="button" data-p="&lt;b&gt;مرحبًا&lt;/b&gt;">نص عادي فيه تنسيق</button>
+      <button type="button" data-p='&lt;img src=x onerror="document.body.style.background=&apos;#7a1f1a&apos;;document.body.style.color=&apos;#fff&apos;;document.body.insertAdjacentText(&apos;beforeend&apos;,&apos; ⚠ JavaScript اشتغل من جوه المدخل!&apos;)"&gt;'>صورة بحدث onerror</button>
+      <button type="button" data-p='&lt;svg onload="document.body.insertAdjacentText(&apos;beforeend&apos;,&apos;⚠ كود اشتغل وقت تحميل svg&apos;)"&gt;&lt;/svg&gt;'>svg بحدث onload</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <article class="pane bad">
+      <div class="ph"><span>● الصفحة المصابة</span><span style="font-size:13px;font-weight:500">innerHTML</span></div>
+      <pre class="code">result.<b>innerHTML</b> = userInput;</pre>
+      <iframe id="badFrame" title="نتيجة الصفحة المصابة" sandbox="allow-scripts"></iframe>
+      <p class="note">المتصفح بيقرا المدخل كـHTML. أي وسم فيه حدث زي <span class="inline">onerror</span> بيتنفّذ.</p>
+    </article>
+    <article class="pane good">
+      <div class="ph"><span>● الصفحة المحمية</span><span style="font-size:13px;font-weight:500">textContent</span></div>
+      <pre class="code">result.<b>textContent</b> = userInput;</pre>
+      <div class="result" id="goodOut" aria-live="polite"></div>
+      <p class="note">نفس المدخل بيظهر كحروف بس. مفيش وسوم، ومفيش كود بيشتغل.</p>
+    </article>
+  </div>
+
+  <h2>إيه اللي اتغيّر، وليه</h2>
+  <ol class="steps">
+    <li><strong>اكتب نص، مش HTML.</strong> لما المحتوى جاي من المستخدم، استخدم <code>textContent</code> بدل <code>innerHTML</code>. ده لوحده بيقفل أغلب حالات XSS المنعكسة والمخزّنة في الواجهة.</li>
+    <li><strong>لو لازم HTML، نضّفه.</strong> في حالات زي محرر مقالات، المحتوى لازم يفضل HTML. هنا بنمرّره على مكتبة تنظيف زي DOMPurify تشيل أي حدث أو وسم خطر قبل العرض.</li>
+    <li><strong>سياسة أمان المحتوى (CSP).</strong> ترويسة زي <code>Content-Security-Policy: script-src 'self'</code> بتمنع المتصفح من تشغيل الأكواد المكتوبة جوه الصفحة، فحتى لو فات حقن، الكود ما يشتغلش.</li>
+    <li><strong>العزل.</strong> المحتوى غير الموثوق يتعرض في إطار <code>sandbox</code> من غير <code>allow-same-origin</code>، زي الصفحة المصابة فوق بالظبط.</li>
+  </ol>
+
+  <footer>
+    مشروع تعليمي من <a href="https://www.osamaabdelsalam.com/">أسامة عبد السلام</a> · ديسمبر ٢٠٢٦ · <a href="https://github.com/iosamadev/projects/tree/main/xss-lab">الكود على GitHub</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var ta=document.getElementById('payload'),bad=document.getElementById('badFrame'),good=document.getElementById('goodOut');
+  function run(){
+    var v=ta.value;
+    var doc='<!doctype html><meta charset="utf-8"><body style="font:15px/1.6 system-ui;margin:16px;color:#111"><div id="r"></div><script>document.getElementById("r").innerHTML='+JSON.stringify(v).replace(/</g,'\\u003c')+';<\/script>';
+    bad.srcdoc=doc;
+    good.textContent=v;
+  }
+  document.getElementById('run').addEventListener('click',run);
+  document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){ta.value=b.getAttribute('data-p');run();});});
+  run();
+})();
+</script>
+</body>
+</html>
