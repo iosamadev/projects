@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيق حجز عيادة "نَبض" · مشروع مفهومي | أسامة عبد السلام</title>
+<meta name="description" content="مشروع مفهومي لتطبيق حجز مواعيد عيادة عربي: ٥ شاشات من اختيار التخصص لحد تأكيد الحجز.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#10243a;--mu:#5b6b7c;--ln:#e3e9ef;--bg:#f4f7fa;--pr:#1f7a8c;--pr2:#e3f2f4;--acc:#f2994a}
+*{box-sizing:border-box}body{margin:0;background:#0c1a14;color:#f1faf4;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.top{max-width:1240px;margin:0 auto;padding:36px 20px 8px}
+.pill{display:inline-block;border:1px solid #27493a;border-radius:999px;padding:4px 14px;font-size:13px;color:#85dda0}
+h1{font-size:clamp(26px,4vw,40px);margin:12px 0 6px}.top p{color:#c0d8c9;margin:0;max-width:760px;line-height:1.7}
+.row{display:flex;gap:26px;overflow-x:auto;padding:28px 20px 40px;max-width:1240px;margin:0 auto;scroll-snap-type:x mandatory}
+.ph{flex:none;width:300px;scroll-snap-align:center}
+.cap{font-size:14px;color:#c0d8c9;margin:0 0 10px;text-align:center}.cap b{color:#85dda0;margin-left:6px}
+.scr{height:620px;background:var(--bg);color:var(--ink);border-radius:36px;border:8px solid #050b08;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.bar{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:11px;color:var(--mu);direction:ltr}
+.in{padding:8px 16px;flex:1;overflow:hidden}
+.h{font-weight:700;font-size:18px;margin:6px 0 2px}.s{color:var(--mu);font-size:12.5px}
+.search{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mu);margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;font-size:13px;font-weight:600}
+.sp i{display:block;width:30px;height:30px;border-radius:10px;background:var(--pr2);margin-bottom:8px;font-style:normal;text-align:center;line-height:30px;color:var(--pr)}
+.banner{background:var(--pr);color:#fff;border-radius:16px;padding:14px;margin:12px 0;font-size:13px}.banner b{display:block;font-size:15px}
+.doc{display:flex;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px;margin-bottom:10px;align-items:center}
+.av{width:44px;height:44px;border-radius:12px;background:var(--pr2);flex:none;display:grid;place-items:center;color:var(--pr);font-weight:700}
+.doc .n{font-weight:700;font-size:14px}.doc .m{font-size:12px;color:var(--mu)}
+.tag{font-size:11px;background:var(--pr2);color:var(--pr);border-radius:999px;padding:2px 8px;margin-right:auto;white-space:nowrap}
+.days{display:flex;gap:8px;margin:12px 0}
+.d{flex:1;background:#fff;border:1px solid var(--ln);border-radius:12px;text-align:center;padding:8px 0;font-size:12px}.d b{display:block;font-size:16px}
+.d.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sl{background:#fff;border:1px solid var(--ln);border-radius:10px;text-align:center;padding:8px 0;font-size:13px}
+.sl.on{border:2px solid var(--pr);color:var(--pr);font-weight:700}.sl.x{color:#b8c2cc;text-decoration:line-through}
+.btn{display:block;background:var(--pr);color:#fff;text-align:center;border-radius:14px;padding:12px;font-weight:700;font-size:14px;margin:14px 0 0}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;font-size:13px}
+.li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--ln)}.li:last-child{border:0}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--pr2);color:var(--pr);display:grid;place-items:center;font-size:30px;margin:24px auto 10px}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--ln);background:#fff;padding:10px 0 14px;font-size:11px;color:var(--mu)}.nav .on{color:var(--pr);font-weight:700}
+.notes{max-width:1240px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.notes{grid-template-columns:1fr}}
+.note{background:#0f2019;border:1px solid #27493a;border-radius:16px;padding:16px 18px;color:#c0d8c9;font-size:14px;line-height:1.7}.note h3{color:#f1faf4;margin:0 0 4px;font-size:16px}
+footer{text-align:center;color:#c0d8c9;font-size:13px;padding:0 20px 40px}footer a{color:#85dda0}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="pill">مشروع مفهومي · تصميم UI/UX</span>
+  <h1>تطبيق حجز عيادة "نَبض"</h1>
+  <p>المريض عايز يحجز في أقل من دقيقة، من غير مكالمة ومن غير ما يستنى حد يرد. صممت رحلة من ٥ شاشات: يختار التخصص، ثم الدكتور، ثم الميعاد، يراجع، ويتأكد. "نَبض" اسم تجريبي، وكل الأسماء والأسعار وهمية.</p>
+</div>
+
+<div class="row">
+  <div class="ph"><p class="cap"><b>١</b>الرئيسية</p><div class="scr"><div class="bar"><span>9:41</span><span>●●●</span></div><div class="in">
+    <div class="s">صباح الخير يا أحمد</div><div class="h">محتاج تكشف على إيه؟</div>
+    <div class="search">ابحث عن تخصص أو دكتور…</div>
+    <div class="banner"><b>ميعادك الجاي: الخميس ٥:٣٠ م</b>د. سارة محمود · الجلدية</div>
+    <div class="grid"><div class="sp"><i>ب</i>باطنة</div><div class="sp"><i>ج</i>جلدية</div><div class="sp"><i>أ</i>أطفال</div><div class="sp"><i>س</i>أسنان</div><div class="sp"><i>ع</i>عيون</div><div class="sp"><i>ع</i>عظام</div></div>
+  </div><div class="nav"><span class="on">الرئيسية</span><span>مواعيدي</span><span>الملف</span></div></div></div>
+
+  <div class="ph"><p class="cap"><b>٢</b>اختيار الدكتور</p><div class="scr"><div class="bar"><span>9:41</span><span>●●●</span></div><div class="in">
+    <div class="h">جلدية</div><div class="s">٤ دكاترة متاحين هذا الأسبوع</div>
+    <div class="days" style="margin-top:12px"><span class="d on">الأقرب</span><span class="d">الأعلى تقييمًا</span><span class="d">الأقل سعرًا</span></div>
+    <div class="doc"><div class="av">س</div><div><div class="n">د. سارة محمود</div><div class="m">٤٫٨ · ٣٢٠ ج.م</div></div><span class="tag">اليوم</span></div>
+    <div class="doc"><div class="av">ك</div><div><div class="n">د. كريم عادل</div><div class="m">٤٫٦ · ٢٨٠ ج.م</div></div><span class="tag">بكرة</span></div>
+    <div class="doc"><div class="av">ن</div><div><div class="n">د. نهى فؤاد</div><div class="m">٤٫٩ · ٣٥٠ ج.م</div></div><span class="tag">الخميس</span></div>
+    <div class="doc"><div class="av">م</div><div><div class="n">د. مصطفى رضا</div><div class="m">٤٫٥ · ٢٥٠ ج.م</div></div><span class="tag">السبت</span></div>
+  </div><div class="nav"><span class="on">الرئيسية</span><span>مواعيدي</span><span>الملف</span></div></div></div>
+
+  <div class="ph"><p class="cap"><b>٣</b>اختيار الميعاد</p><div class="scr"><div class="bar"><span>9:41</span><span>●●●</span></div><div class="in">
+    <div class="doc"><div class="av">س</div><div><div class="n">د. سارة محمود</div><div class="m">جلدية · فرع المعادي</div></div></div>
+    <div class="days"><span class="d">ح<b>٦</b></span><span class="d on">ن<b>٧</b></span><span class="d">ث<b>٨</b></span><span class="d">ر<b>٩</b></span><span class="d">خ<b>١٠</b></span></div>
+    <div class="s" style="margin-bottom:8px">مساءً</div>
+    <div class="slots"><span class="sl x">٤:٠٠</span><span class="sl">٤:٣٠</span><span class="sl">٥:٠٠</span><span class="sl on">٥:٣٠</span><span class="sl x">٦:٠٠</span><span class="sl">٦:٣٠</span><span class="sl">٧:٠٠</span><span class="sl x">٧:٣٠</span><span class="sl">٨:٠٠</span></div>
+    <a class="btn">احجز ٥:٣٠ م</a>
+  </div></div></div>
+
+  <div class="ph"><p class="cap"><b>٤</b>المراجعة</p><div class="scr"><div class="bar"><span>9:41</span><span>●●●</span></div><div class="in">
+    <div class="h">راجع حجزك</div><div class="s" style="margin-bottom:12px">تقدر تلغي مجانًا قبل الميعاد بـ٦ ساعات</div>
+    <div class="card"><div class="li"><span>الدكتور</span><b>د. سارة محمود</b></div><div class="li"><span>اليوم</span><b>الاثنين ٧ ديسمبر</b></div><div class="li"><span>الساعة</span><b>٥:٣٠ م</b></div><div class="li"><span>الفرع</span><b>المعادي</b></div><div class="li"><span>سعر الكشف</span><b>٣٢٠ ج.م</b></div></div>
+    <div class="card" style="margin-top:10px"><div class="li"><span>الدفع</span><b>في العيادة</b></div></div>
+    <a class="btn">تأكيد الحجز</a>
+  </div></div></div>
+
+  <div class="ph"><p class="cap"><b>٥</b>التأكيد</p><div class="scr"><div class="bar"><span>9:41</span><span>●●●</span></div><div class="in" style="text-align:center">
+    <div class="ok">✓</div><div class="h">تم الحجز</div><div class="s">هيوصلك تذكير قبل الميعاد بساعتين</div>
+    <div class="card" style="margin-top:16px;text-align:right"><div class="li"><span>رقم الحجز</span><b>NB-2041</b></div><div class="li"><span>الميعاد</span><b>الاثنين ٥:٣٠ م</b></div></div>
+    <a class="btn">أضف للتقويم</a><a class="btn" style="background:#fff;color:var(--pr);border:1px solid var(--ln)">مواعيدي</a>
+  </div><div class="nav"><span>الرئيسية</span><span class="on">مواعيدي</span><span>الملف</span></div></div></div>
+</div>
+
+<div class="notes">
+  <div class="note"><h3>المشكلة</h3>الحجز بالتليفون بيضيع وقت المريض والسكرتارية، والمريض مش عارف المتاح غير لما يسأل.</div>
+  <div class="note"><h3>قرارات التصميم</h3>أقل عدد خطوات، الأوقات المحجوزة ظاهرة ومشطوبة، والسعر وسياسة الإلغاء قبل التأكيد مش بعده.</div>
+  <div class="note"><h3>اللي ممكن يتحسن</h3>اختبار مع مستخدمين حقيقيين، ودعم الحجز لفرد من العيلة، وتذكير على واتساب.</div>
+</div>
+<footer>مشروع مفهومي من <a href="https://www.osamaabdelsalam.com/">أسامة عبد السلام</a> · ديسمبر ٢٠٢٦ · <a href="https://github.com/iosamadev/projects/tree/main/clinic-app">الكود على GitHub</a></footer>
+</body>
+</html>
